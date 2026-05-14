@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mountain Bros Guiding Services | Fly Fishing Alberta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --stone:    #1a1a18;
+    --bark:     #2c2416;
+    --copper:   #b87333;
+    --gold:     #d4a843;
+    --cream:    #f2ead8;
+    --mist:     #c8d4cc;
+    --river:    #4a7c6f;
+    --deep:     #1e3830;
+    --white:    #faf8f3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--stone);
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 3rem;
+    background: linear-gradient(to bottom, rgba(26,26,24,.9), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: .08em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 3rem 6rem;
+    overflow: hidden;
+    background: var(--bark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(74,124,111,.18) 0%, transparent 70%),
+      linear-gradient(160deg, #0d1f1a 0%, #1a2e28 40%, #2c1e0e 100%);
+  }
+  /* water texture overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 3px,
+      rgba(74,124,111,.04) 3px, rgba(74,124,111,.04) 4px
+    );
+    mix-blend-mode: screen;
+  }
+  /* large decorative fly icon */
+  .hero-fly {
+    position: absolute;
+    top: 12%; right: 6%;
+    width: 420px; height: 420px;
+    opacity: .06;
+    animation: drift 14s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) rotate(-4deg); }
+    50%      { transform: translate(-18px, 14px) rotate(4deg); }
+  }
+  .hero-eyebrow {
+    position: relative;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .78rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 1.2rem;
+    animation: fadeUp .9s .1s both;
+  }
+  .hero-title {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 900;
+    line-height: .95;
+    color: var(--white);
+    animation: fadeUp .9s .25s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    position: relative;
+    margin-top: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--mist);
+    max-width: 420px;
+    animation: fadeUp .9s .4s both;
+  }
+  .hero-cta {
+    position: relative;
+    margin-top: 2.5rem;
+    display: flex; gap: 1.2rem; align-items: center;
+    animation: fadeUp .9s .55s both;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: .85rem 2.2rem;
+    background: var(--copper);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--copper);
+    transition: background .25s, color .25s;
+  }
+  .btn-primary:hover { background: transparent; color: var(--copper); }
+  .btn-ghost {
+    display: inline-block;
+    padding: .85rem 2.2rem;
+    border: 2px solid rgba(255,255,255,.25);
+    color: var(--mist);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .9rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color .25s, color .25s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* scroll line */
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem; right: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: .6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .7rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.3);
+    animation: fadeUp 1s .8s both;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(255,255,255,.3), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%   { opacity: 1; transform: scaleY(1) translateY(0); }
+    100% { opacity: 0; transform: scaleY(1.4) translateY(10px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(28px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── DIVIDER ── */
+  .rule {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 3.5rem;
+  }
+  .rule::before, .rule::after {
+    content:''; flex:1; height:1px;
+    background: linear-gradient(to right, transparent, var(--copper), transparent);
+  }
+  .rule span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--copper);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .78rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 1rem;
+  }
+  .about-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 1.8rem;
+  }
+  .about-title em { font-style: italic; color: var(--gold); }
+  .about-body {
+    color: var(--mist);
+    line-height: 1.85;
+    font-size: 1.02rem;
+  }
+  .about-body p + p { margin-top: 1.2rem; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .stat-box {
+    padding: 2.2rem 1.8rem;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.06);
+    transition: background .2s;
+  }
+  .stat-box:hover { background: rgba(74,124,111,.1); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-top: .5rem;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--bark);
+    padding: 7rem 3rem;
+  }
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .78rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.07);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background .3s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--river), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .service-card:hover { background: rgba(74,124,111,.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .service-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: .6rem;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  .service-desc {
+    color: var(--mist);
+    line-height: 1.75;
+    font-size: .97rem;
+  }
+  .service-details {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .service-detail-item {
+    display: flex; align-items: center; gap: .7rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .88rem;
+    letter-spacing: .05em;
+    color: var(--mist);
+    margin-bottom: .5rem;
+  }
+  .service-detail-item::before {
+    content: '—';
+    color: var(--gold);
+  }
+
+  /* ── AREAS ── */
+  #areas {
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .areas-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3px;
+    margin-top: 4rem;
+  }
+  .area-card {
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 3rem;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.07);
+    transition: background .3s;
+  }
+  .area-card:hover { background: rgba(74,124,111,.12); }
+  .area-card.featured {
+    background: linear-gradient(135deg, rgba(74,124,111,.15), rgba(30,56,48,.3));
+    border-color: rgba(74,124,111,.3);
+  }
+  .area-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(255,255,255,.05);
+    position: absolute; top: 1rem; right: 2rem;
+    line-height: 1;
+  }
+  .area-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .72rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--river);
+    margin-bottom: 1rem;
+  }
+  .area-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .area-desc {
+    color: var(--mist);
+    line-height: 1.8;
+    font-size: .97rem;
+    max-width: 480px;
+  }
+
+  /* ── BOOKING ── */
+  #book {
+    background: var(--deep);
+    padding: 7rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #book::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(74,124,111,.12), transparent);
+  }
+  .booking-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+  .booking-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .booking-title em { font-style: italic; color: var(--gold); }
+  .booking-sub {
+    color: var(--mist);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+  }
+  .booking-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    text-align: left;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--copper);
+  }
+  input, select, textarea {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: .95rem;
+    padding: .85rem 1.1rem;
+    outline: none;
+    transition: border-color .2s, background .2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.25); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--river);
+    background: rgba(74,124,111,.1);
+  }
+  select option { background: var(--bark); color: var(--cream); }
+  textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    grid-column: 1 / -1;
+    margin-top: .5rem;
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--river);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .95rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    border: 2px solid var(--river);
+    cursor: pointer;
+    transition: background .25s, color .25s;
+  }
+  .btn-submit:hover { background: transparent; color: var(--river); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bark);
+    padding: 4rem 3rem 2.5rem;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .footer-tagline {
+    color: var(--mist);
+    font-size: .95rem;
+    line-height: 1.7;
+    max-width: 280px;
+  }
+  .footer-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: .6rem; }
+  .footer-links a {
+    color: var(--mist);
+    text-decoration: none;
+    font-size: .95rem;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-contact p {
+    color: var(--mist);
+    font-size: .95rem;
+    line-height: 1.9;
+  }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .78rem;
+    letter-spacing: .1em;
+    color: rgba(255,255,255,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 5rem; }
+    .about {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 5rem 1.5rem;
+    }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    #services { padding: 5rem 1.5rem; }
+    .areas-grid { grid-template-columns: 1fr; }
+    #areas { padding: 5rem 1.5rem; }
+    #book { padding: 5rem 1.5rem; }
+    .booking-form { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { padding: 3rem 1.5rem 2rem; }
+    .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Mountain Bros</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#areas">Locations</a></li>
+    <li><a href="#book">Book a Trip</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- large decorative fish SVG -->
+  <svg class="hero-fly" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="130" cy="155" rx="105" ry="45" fill="white"/>
+    <ellipse cx="130" cy="155" rx="85" ry="30" fill="white" opacity=".6"/>
+    <path d="M235 155 Q280 120 295 155 Q280 190 235 155Z" fill="white"/>
+    <circle cx="50" cy="148" r="8" fill="white" opacity=".4"/>
+    <line x1="30" y1="155" x2="0" y2="135" stroke="white" stroke-width="2" opacity=".5"/>
+    <line x1="30" y1="155" x2="0" y2="175" stroke="white" stroke-width="2" opacity=".5"/>
+    <line x1="30" y1="155" x2="0" y2="155" stroke="white" stroke-width="2" opacity=".5"/>
+  </svg>
+
+  <div>
+    <p class="hero-eyebrow">Southern Alberta's Premier Guide</p>
+    <h1 class="hero-title">
+      Mountain Bros<br>
+      <em>Guiding Services</em>
+    </h1>
+    <p class="hero-sub">
+      World-class fly fishing on the legendary Bow River and the pristine mountain streams of southern Alberta. Drift boat adventures and walk-and-wade expeditions guided by people who live for this water.
+    </p>
+    <div class="hero-cta">
+      <a href="#book" class="btn-primary">Book a Trip</a>
+      <a href="#services" class="btn-ghost">View Trips</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div>
+    <p class="about-label">Who We Are</p>
+    <h2 class="about-title">Born on the <em>Water</em></h2>
+    <div class="about-body">
+      <p>Mountain Bros Guiding Services was built by anglers, for anglers. We know southern Alberta's rivers and mountain streams intimately — where the cutthroats hold in August, where the browns stack up in the fall, and how the Bow fishes in every condition.</p>
+      <p>Whether you're picking up a fly rod for the first time or chasing a personal best, we'll put you on fish and make sure every hour on the water counts.</p>
+    </div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Adventure Types</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Trip Options</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Wild Fish</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">AB</div>
+      <div class="stat-label">Alberta Based</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="rule"><span>✦</span></div>
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Choose Your <em>Adventure</em></h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <span class="service-icon">🚣</span>
+        <p class="service-tag">Bow River</p>
+        <h3 class="service-name">Full Day Drift Boat</h3>
+        <p class="service-desc">A full day on the renowned Bow River drifting prime runs and riffles. Cover maximum water and target trophy browns and rainbows with expert guidance from launch to take-out.</p>
+        <div class="service-details">
+          <div class="service-detail-item">8–9 hours on the water</div>
+          <div class="service-detail-item">Lunch included</div>
+          <div class="service-detail-item">All gear provided</div>
+          <div class="service-detail-item">Up to 2 anglers per boat</div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">⛵</span>
+        <p class="service-tag">Bow River</p>
+        <h3 class="service-name">Half Day Drift Boat</h3>
+        <p class="service-desc">The perfect introduction to drift boat fly fishing. Hit the Bow's most productive stretches in a focused half-day session — ideal for all skill levels.</p>
+        <div class="service-details">
+          <div class="service-detail-item">4–5 hours on the water</div>
+          <div class="service-detail-item">AM or PM departure</div>
+          <div class="service-detail-item">All gear provided</div>
+          <div class="service-detail-item">Up to 2 anglers per boat</div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon">🏔️</span>
+        <p class="service-tag">Mountain Streams</p>
+        <h3 class="service-name">Walk & Wade Guided Trips</h3>
+        <p class="service-desc">Wade into the crystal-clear mountain streams of the southern Alberta Rockies. An intimate, immersive experience targeting wild cutthroat trout in stunning backcountry settings.</p>
+        <div class="service-details">
+          <div class="service-detail-item">Full & half day options</div>
+          <div class="service-detail-item">Small group — personal experience</div>
+          <div class="service-detail-item">Remote stream access</div>
+          <div class="service-detail-item">Wild cutthroat country</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-label">Where We Fish</p>
+      <h2 class="section-title">Prime <em>Waters</em></h2>
+    </div>
+  </div>
+  <div class="section-inner">
+    <div class="areas-grid">
+
+      <div class="area-card featured">
+        <div class="area-num">01</div>
+        <p class="area-tag">Drift Boat Adventures</p>
+        <h3 class="area-name">The Bow River</h3>
+        <p class="area-desc">One of the finest dry fly fisheries in the world. The Bow runs through Alberta's heartland and holds exceptional populations of wild brown and rainbow trout. Our drift boat lets you cover miles of prime water in a single day, fishing runs and tailouts that are impossible to reach on foot.</p>
+      </div>
+
+      <div class="area-card">
+        <div class="area-num">02</div>
+        <p class="area-tag">Walk & Wade</p>
+        <h3 class="area-name">Southern Alberta Mountain Streams</h3>
+        <p class="area-desc">The Rockies drain into a network of gin-clear mountain streams teeming with wild westslope cutthroat trout. These are intimate, technical fisheries in jaw-dropping scenery — the kind of water most people never find on their own.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="booking-inner">
+    <div class="rule"><span>✦</span></div>
+    <h2 class="booking-title">Book Your <em>Trip</em></h2>
+    <p class="booking-sub">Fill out the form below and we'll get back to you within 24 hours to confirm dates and details.</p>
+    <form class="booking-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" placeholder="John" required>
+      </div>
+      <div class="form-group">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" placeholder="Smith" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="john@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="587-216-6835">
+      </div>
+      <div class="form-group">
+        <label for="trip">Trip Type</label>
+        <select id="trip" required>
+          <option value="" disabled selected>Select a trip…</option>
+          <option>Bow River — Full Day Drift Boat</option>
+          <option>Bow River — Half Day Drift Boat</option>
+          <option>Walk & Wade — Full Day</option>
+          <option>Walk & Wade — Half Day</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" required>
+      </div>
+      <div class="form-group">
+        <label for="anglers">Number of Anglers</label>
+        <select id="anglers">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="experience">Experience Level</label>
+        <select id="experience">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="message">Additional Notes</label>
+        <textarea id="message" placeholder="Any questions, special requests, or info we should know…"></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn-submit">Send Inquiry →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Mountain Bros Guiding Services</div>
+      <p class="footer-tagline">Fly fishing adventures on the Bow River and southern Alberta mountain streams. Expert guides. Wild fish. Unforgettable water.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Trips</p>
+      <ul class="footer-links">
+        <li><a href="#services">Bow River — Full Day</a></li>
+        <li><a href="#services">Bow River — Half Day</a></li>
+        <li><a href="#services">Walk & Wade — Full Day</a></li>
+        <li><a href="#services">Walk & Wade — Half Day</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <p class="footer-heading">Contact</p>
+      <p>
+        Southern Alberta<br>
+        <a href="mailto:jonathan.mountain@gmail.com" style="color:var(--mist);text-decoration:none;">jonathan.mountain@gmail.com</a><br>
+        <a href="tel:+15872166835" style="color:var(--mist);text-decoration:none;">587-216-6835</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Mountain Bros Guiding Services. All rights reserved.</span>
+    <span>Alberta, Canada</span>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = 'Inquiry Sent ✓';
+    btn.style.background = 'var(--river)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Inquiry →';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+
+  // Subtle scroll-triggered fade-in for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.service-card, .area-card, .stat-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
